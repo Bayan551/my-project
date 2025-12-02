@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | SkillBridge</title>
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <link rel="stylesheet" href="dashboard.css" />
+
+
+
+
+</head>
+<style>
+    /* Navbar placeholder */
+    #navbar-placeholder {
+        width: 100%;
+    }
+
+    /* Main container */
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    /* === Welcome Section === */
+    .welcome {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .welcome h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+
+    .welcome p {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    /* === Section Styling === */
+    .section {
+        margin-bottom: 3rem;
+    }
+
+    .section h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    /* === Grid / Cards === */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .card-grid>div {
+        background-color: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 1rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        color: #000;
+        /* ensure black text */
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-grid>div:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Placeholder text */
+    .placeholder {
+        font-style: italic;
+        color: #888;
+    }
+
+    /* === Buttons inside cards === */
+    .card-grid a.student-dash-btn {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 8px 16px;
+        background-color: #00c6a2;
+        color: black;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: background-color 0.3s ease;
+    }
+
+    .card-grid a.student-dash-btn:hover {
+        background-color: #009e83;
+    }
+
+    /* === Footer === */
+    .footer {
+        text-align: center;
+        padding: 2rem 1.5rem;
+        background-color: blue;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 600px) {
+        .welcome h2 {
+            font-size: 1.6rem;
+        }
+
+        .card-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .navbar {
+        background: blue;
+        padding: 10px;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+    }
+
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="home.html">Sign Out</a>
+    </nav>
+
+
+    <main class="dashboard-container">
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <h2>Welcome back, <span id="studentDisplayName">Student</span> 👋</h2>
+            <p>Here’s your personalized learning and job journey overview.</p>
+        </section>
+
+        <!-- My Courses -->
+        <section class="section" id="coursesSection">
+            <h3>📚 My Courses</h3>
+            <div id="courseList" class="card-grid">
+                <p class="placeholder">Loading your courses...</p>
+            </div>
+        </section>
+
+
+        <section class="section" id="jobsSection">
+            <h3>💼 Recommended Jobs</h3>
+            <p>Explore available jobs opportunities that matches your skills and interests</p>
+            <a href="jobs.html" class="btn">View All Jobs</a>
+        </section>
+
+        <!-- My Applications -->
+        <section class="section" id="applicationsSection">
+            <h3>📝 My Job Applications</h3>
+            <div id="applicationList" class="card-grid">
+                <p class="placeholder">No applications yet.</p>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section" id="achievementsSection">
+            <h3>🏅 Achievements</h3>
+            <div id="achievementList" class="card-grid">
+                <p class="placeholder">Loading your achievements...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 SkillBridge — Empowering Your Career Journey 🚀</p>
+    </footer>
+
+    <script type="module" src="student-dashboard.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

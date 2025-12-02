@@ -1,0 +1,262 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #f3f0ff, #ede9fe);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+body.dark-mode {
+    background: #1f2937;
+    color: #f3f4f6;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #e5e7eb;
+    padding: 2rem 1rem;
+    height: 100vh;
+    width: 220px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #6b46c1;
+}
+
+.sidebar nav a {
+    display: block;
+    margin: 0.75rem 0;
+    color: #553c9a;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.sidebar nav a:hover {
+    color: #6b46c1;
+}
+
+body.dark-mode .sidebar {
+    background: #374151;
+}
+
+body.dark-mode .sidebar nav a {
+    color: #93c5fd;
+}
+
+/* Main Dashboard */
+.dashboard {
+    margin-left: 240px;
+    padding: 3rem 2rem;
+    max-width: 1000px;
+}
+
+/* Theme Toggle */
+#themeToggle {
+    background: #6b46c1;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    transition: background 0.3s ease;
+}
+
+#themeToggle:hover {
+    background: #553c9a;
+}
+
+/* Section Styling */
+section {
+    background: #ffffff;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+section h2,
+section h3 {
+    color: #6b46c1;
+    margin-bottom: 1rem;
+}
+
+section p {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* User Info */
+.user-info img {
+    border-radius: 50%;
+    margin-top: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Quick Links */
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-links li {
+    margin-bottom: 0.5rem;
+}
+
+.quick-links a {
+    color: #0369a1;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.quick-links a:hover {
+    text-decoration: underline;
+}
+
+/* Stats */
+.user-stats canvas {
+    margin-top: 1rem;
+    max-width: 100%;
+}
+
+/* Suggestions & Notifications */
+.suggestions ul,
+.notifications ul {
+    list-style: none;
+    padding: 0;
+}
+
+.suggestions li,
+.notifications li {
+    background: #f0f4f8;
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    border-radius: 8px;
+}
+
+/* Skill Cards */
+.skill-card {
+    border: 1px solid #ccc;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Skill Grid */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    background-color: #333;
+    color: #fff;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast.success {
+    background-color: #10b981;
+}
+
+.toast.error {
+    background-color: #ef4444;
+}
+
+/* Loading Spinner */
+#loadingSpinner {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+    }
+
+    .dashboard {
+        margin-left: 0;
+        padding: 2rem 1rem;
+    }
+
+    #themeToggle {
+        width: 100%;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.logo img {
+    height: 32px;
+    max-width: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .logo img {
+        height: 24px;
+    }
+}
+
+.auth-loading {
+    visibility: hidden;
+}
+
+.skill-card {
+    border: 1px solid #ccc;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.toast {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    background-color: #333;
+    color: #fff;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.toast.hidden {
+    display: none;
+}

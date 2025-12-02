@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard</title>
+  <link rel="icon" href="skillbridge-logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css" />
+ 
+  
+</head>
+
+<body class="auth-loading">
+  <aside class="sidebar">
+    <h2>📂 Menu</h2>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html">Settings</a>
+      <a href="jobs.html">Jobs</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard">
+    <div id="navbar-placeholder"></div>
+    <div id="loadingSpinner">Loading...</div>
+    <button id="themeToggle">🌓 Toggle Theme</button>
+    <div id="toast" class="toast hidden"></div>
+
+    <section class="user-info">
+      <h2>👋 Welcome back, <span id="dashboardUsername">User</span></h2>
+      <img id="dashboardAvatar" src="user.png" alt="Avatar" width="80" hidden />
+      <input type="file" id="avatarUpload" accept="image/*" />
+      <p>Email: <span id="dashboardEmail">—</span></p>
+    </section>
+
+    <section class="quick-links">
+      <h3>🔗 Quick Access</h3>
+      <ul id="quickLinksList">
+        <li><a href="skills.assesment.html">Take Skill Assessment</a></li>
+      </ul>
+    </section>
+
+    <section class="user-stats">
+      <h3>📊 Your Stats</h3>
+      <p>Skills: <span id="dashboardSkills">—</span></p>
+      <canvas id="skillsChart" width="400" height="200"></canvas>
+      <p>Last Login: <span id="dashboardLastLogin">—</span></p>
+    </section>
+
+    <section class="suggestions">
+      <h3>🧠 Suggested Skills</h3>
+      <ul id="suggestedSkills"></ul>
+    </section>
+
+    <section class="notifications">
+      <h3>🔔 Notifications</h3>
+      <ul id="notificationList"></ul>
+    </section>
+
+    <section id="personalization">
+      <h2>📚 Continue Learning</h2>
+      <div id="continue-card" class="skill-card"></div>
+
+      <h2>🎯 Recommended for You</h2>
+      <div id="recommend-grid" class="skill-grid"></div>
+
+      <h2>❤️ Your Favorites</h2>
+      <div id="favorites-grid" class="skill-grid"></div>
+    </section>
+  </main>
+
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

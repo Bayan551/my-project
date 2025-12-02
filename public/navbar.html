@@ -1,0 +1,71 @@
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container">
+    <div class="navbar-title">SkillBridge</div>
+
+    <div class="nav-right">
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="skills.html" id="navSkills">Skills</a>
+        <a href="jobs.html" id="navJobs">Jobs</a>
+        <a href="student-dashboard.html" id="dashboardLink">Dashboard</a>
+      </div>
+
+      <!-- Logged-Out -->
+      <div id="authButtons" class="auth-buttons logged-out">
+        <a href="signup.html" class="btn btn-outline">Sign Up</a>
+        <a href="login.html" class="btn btn-primary">Log In</a>
+      </div>
+
+      <!-- Logged-In -->
+      <div id="userMenu" class="user-menu logged-in hidden">
+        <img src="" alt="" class="avatar" />
+
+        <span class="username"></span>
+        <button id="userMenuToggle" class="dropdown-toggle">
+          ▼
+        </button>
+        <div id="dropdownMenu" class="dropdown-menu" role="menu">
+          <a href="profile.html" role="menuitem">Profile</a>
+          <a href="settings.html" role="menuitem">Settings</a>
+          <a href="index.html" id="logoutLink" role="menuitem">Sign Out</a>
+        </div>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="mobileMenuToggle" class="mobile-toggle hidden" aria-label="Toggle mobile menu">
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <a href="index.html" class="mobile-link active">Home</a>
+      <a href="jobs.html" id="mobileJobs">Jobs</a>
+      <a href="skills.html" id="mobileSkills">Skills</a>
+      <a href="student-dashboard.html" id="mobileDashboardLink">Dashboard</a>
+
+      <!-- Mobile Logged-Out -->
+      <div class="mobile-auth logged-out">
+        <a href="signup.html" class="mobile-btn btn-outline">
+          Sign Up
+        </a>
+        <a href="login.html" class="mobile-btn btn-primary">
+          Log In
+        </a>
+      </div>
+
+      <!-- Mobile Logged-In -->
+      <div class="mobile-auth logged-in hidden">
+        <div class="mobile-user">
+          <img src="user.png" alt="User profile" class="avatar" id="mobileAvatar" />
+          <div>
+            <div class="username" id="mobileUsername"></div>
+            <div class="email" id="mobileEmail">"</div>
+          </div>
+        </div>
+        <a href="profile.html" class="mobile-link">Your Profile</a>
+        <a href="settings.html" class="mobile-link">Settings</a>
+        <a href="index.html" id="mobileLogoutLink" class="mobile-link">Sign Out</a>
+      </div>
+</nav>

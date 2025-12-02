@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge | Micro Skill and Job Matching
+  </title>
+  <link rel="icon" href="skillbridge-logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+</head>
+
+<style>
+  .download-banner {
+    position: fixed;
+    bottom: 20px;
+    /* or top: 20px; */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 9999;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .download-banner.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100px);
+    pointer-events: none;
+  }
+
+  .download-btn {
+    background: #facc15;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .close-btn {
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+</style>
+
+<body class="auth-loading background-gradient">
+
+  <div id="preloader">
+    <div class="preloader-content">
+      <img src="skillbridge-logo.png" alt="SkillBridge Logo" class="skillbridge-logo">
+      <h1 class="preloader-title">SkillBridge</h1>
+      <p class="preloader-tagline">Connecting Skills with opportunity...</p>
+    </div>
+  </div>
+
+  <div id="navbar-placeholder"></div>
+
+  <div id="downloadBanner" class="download-banner hidden">
+    <p>Get the SkillBridge Android app!</p>
+    <a href="./downloads/app-debug.apk" class="download-btn">Download</a>
+    <span id="closeBanner" class="close-btn">&times;</span>
+  </div>
+
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="headline-container">
+        <h1>Unlock Your True Potential</h1>
+      </div>
+      <p class="subtext">
+        Discover opportunities tailored to your strengths. Our platform connects you with companies that value your
+        unique talents, helping you grow faster, aim higher, and land roles that truly fit. Say goodbye to generic job
+        boards — say hello to precision matching.
+      </p>
+      <div class="hero-buttons">
+        <a href="skills.html" id="skillAssessmentBtn" class="cta">🚀 Start Skill Assessment</a>
+        <a href="signup.html" id="getStartedBtn" class="cta">Get Started</a>
+      </div>
+      <div class="social-proof">
+        ✅ Trusted by 50,000+ professionals · ⭐ 4.9 average rating
+      </div>
+    </div>
+
+    <img src="download.avif" alt="Person analyzing skill assessment dashboard" class="hero-image" />
+    <div class="scroll-cue"><span>↓</span></div>
+  </section>
+
+
+
+
+
+  <!-- How It Works -->
+  <div class="main-content">
+    <section class="how-it-works" id="how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Assess Your Skills</h3>
+          <p>Take a quick, smart assessment to identify your strengths and hidden talents.</p>
+        </div>
+        <div class="step">
+          <h3>2. Get Matched</h3>
+          <p>We match you with jobs that align with your skill set and career goals.</p>
+        </div>
+        <div class="step">
+          <h3>3. Apply & Grow</h3>
+          <p>Apply confidently and start growing in a role that fits you perfectly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Jobs -->
+    <section class="featured-jobs" id="featured-jobs">
+      <h2>Featured Job Openings</h2>
+      <div class="job-list-container" id="featured-jobs-list">
+        <p class="loading-text">Loading featured jobs...</p>
+      </div>
+      <div class="view-all-jobs">
+        <a href="jobs.html" class="cta">View All Jobs</a>
+      </div>
+    </section>
+
+    <section class="why-choose-us">
+      <h2>Why Choose Us</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>🎯 Smart Matching</h3>
+          <p>We use intelligent algorithms to connect you with jobs that truly fit your skills and goals.</p>
+        </div>
+        <div class="feature">
+          <h3>⚡ Fast & Simple</h3>
+          <p>No long forms or confusing steps. Just a quick assessment and instant results.</p>
+        </div>
+        <div class="feature">
+          <h3>💼 Real Opportunities</h3>
+          <p>We partner with top employers who are actively hiring — no fluff, just real jobs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <h2>Features That Empower You</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-brain"></i>
+          <h3>AI-Powered Insights</h3>
+          <p>Get personalized job recommendations based on your unique skill profile.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-rocket"></i>
+          <h3>Instant Matching</h3>
+          <p>Skip the search — we instantly match you with roles that fit your goals.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-user-check"></i>
+          <h3>Verified Employers</h3>
+          <p>We only work with trusted companies actively hiring talent like you.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Growth Tracking</h3>
+          <p>Track your progress and see how your skills evolve over time.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial-slider">
+      <div class="testimonial active">
+        <p>“Before SkillBridge, I was stuck in a job that didn’t challenge me and offered no room for growth. I’d always been curious about tech but had no idea where to start. SkillBridge changed everything. The curriculum was beginner-friendly but rigorous, and the mentors were incredibly supportive. I went from knowing nothing about coding to building real-world projects and landing a full-time role as a junior developer within months. It wasn’t just a course—it was a launchpad. SkillBridge didn’t just teach me to code; it gave me a career.”</p>
+        <span>— Amina O., Software Developer</span>
+      </div>
+      <div class="testimonial">
+        <p>“After graduating from university, I struggled to find a job that matched my ambitions. I kept hearing about SkillBridge and decided to give it a shot. Best decision I’ve ever made. The program was intense, but the hands-on approach and real-world projects made learning exciting. What blew me away was the job placement support—interview prep, resume reviews, and direct connections to hiring companies. Within weeks of finishing the program, I had multiple offers. SkillBridge didn’t just teach me skills—it opened doors I didn’t know existed.”</p>
+        <span>— Tunde A., Data Analyst</span>
+      </div>
+      <div class="testimonial">
+        <p>“As someone living outside the traditional tech hubs, I always felt like opportunities in tech were out of reach. SkillBridge shattered that belief. The remote-friendly format, the global community, and the personalized mentorship made me feel like I belonged. I learned full-stack development, built a portfolio, and got matched with a remote job that pays better than anything I’ve ever had. SkillBridge is more than a coding school—it’s a movement that’s changing lives across borders.”</p>
+        <span>— Chiamaka N., UX Designer</span>
+      </div>
+      <div class="testimonial">
+        <p>"“Before working with Bayan, I was stuck in tutorial hell — watching videos but never building anything
+          real.<br>
+          His coaching helped me structure my learning, build a portfolio, and understand what companies actually
+          look<br>
+          for. Within a month, I got matched to a backend developer role that fits my skill level and growth goals. I
+          am<br>
+          now working remotely and loving it.”<br>
+
+          “I had tried other platforms, but they felt generic. Bayans approach was different — personalized
+          coaching,<br>
+          real feedback, and job matches that actually aligned with my strengths. I did not just get hired; I got
+          hired<br>
+          for a role I am excited about.”<br>
+
+          “I was skeptical at first, but Bayans system works. He helped me refine my JavaScript skills, build a
+          standout<br>
+          GitHub profile, and connect with companies hiring junior devs. I got two offers in one week.”"<br>
+        </p>
+        <span>— Idowu Furqan., Fullstack Developer</span>
+      </div>
+      <div class="testimonial">
+        <p>“I’d been dabbling in coding for years but never felt confident enough to apply for jobs. SkillBridge gave me the structure, accountability, and guidance I was missing. The curriculum filled in the gaps, and the career coaching helped me position myself professionally. I finally understood how to build scalable applications, work in teams, and communicate like a developer. Two months after completing the program, I landed a role at a startup. SkillBridge turned my hobby into a profession</p>
+        <span>— Emeka K., Frontend Developer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>SkillBridge</h3>
+        <p>Helping you find jobs that fit — not just jobs that pay.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Email: bayanidowu@gmail.com</p>
+        <p>Phone: +234 806 634 7729</p>
+        <div class="social-icons">
+          <a href="https://web.facebook.com/profile.php?id=61550306091140" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://x.com/IdowuBayan" target="_blank">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SkillBridge. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>🚧 Access Restricted</h3>
+      <p>You need to be logged in to take the Skill Assessment.</p>
+      <button id="goToLoginBtn">Go to Login</button>
+      <button id="closeModalBtn">Cancel</button>
+    </div>
+  </div>
+
+
+  <script>
+    const testimonials = document.querySelectorAll('.testimonial');
+    let index = 0;
+    setInterval(() => {
+      testimonials[index].classList.remove('active');
+      index = (index + 1) % testimonials.length;
+      testimonials[ index].classList.add('active');
+    }, 4000);
+  </script>
+  <script>
+    const cards = document.querySelectorAll('.feature-card');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+  <script>
+    const banner = document.getElementById('downloadBanner');
+    const closeBanner = document.getElementById('closeBanner');
+
+
+    setTimeout(() => banner.classList.remove('hidden'), 2000);
+
+
+    closeBanner.addEventListener('click', () => banner.classList.add('hidden'));
+
+  </script>
+
+
+  <script type="module" src="main.js"></script>
+  
+
+
+</body>
+
+</html>

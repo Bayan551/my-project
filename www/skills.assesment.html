@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill Assessment</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-loading background-gradient">
+    <div id="navbar-placeholder"></div>
+
+
+    <div class="container">
+        <h1>Skill Assessment</h1>
+        <p>Welcome! Take this short quiz to identify your micro-skills.</p>
+
+        <form id="assessment-form">
+            <div class="question">
+                <label>How comfortable are you with JavaScript?</label>
+                <select>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="question">
+                <label>Do you have experience with data analysis?</label>
+                <select>
+                    <option value="no">No</option>
+                    <option value="some">Some</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </div>
+            <!-- Add more questions as needed -->
+            <button type="submit">Submit Assessment</button>
+        </form>
+    </div>
+
+    <script type="module" src="assessment.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</body>
+
+</html>

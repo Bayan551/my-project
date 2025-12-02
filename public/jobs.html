@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Listings</title>
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <link rel="stylesheet" href="jobs.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    
+</style>
+
+<body>
+    <div id="navbar-placeholder"></div>
+    <header>
+        <h1>Find Your Next Opportunity</h1>
+        <form id="search-form" class="search-form">
+            <label for="search-input" class="visually-hidden">Search for jobs</label>
+            <input type="text" id="search-input" name="job-search" placeholder="e.g., React Developer in New York" required>
+            <button type="submit">Search Jobs</button>
+        </form>
+    </header>
+    <main id="job-list" class="job-listing">Loading jobs...</main>
+
+    <script type="module" src="jobs-front.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

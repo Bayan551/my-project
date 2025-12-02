@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillBridge | Skill Details</title>
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore-compat.js"></script>
+
+    <!-- YouTube API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+
+<body>
+    <div class=" skill-container">
+        <div id="navbar-placeholder"></div>
+        <h1 id="skill-title">Loading...</h1>
+        <p class="subtitle" id="skill-description"></p>
+        <p><strong>Level:</strong> <span id="skill-level"></span></p>
+        <div class="progress-bar">
+            <div id="progress-fill">0%</div>
+        </div>
+
+        <h2>Tutorial Videos</h2>
+        <div id="video-container"></div>
+        <div id="completion-badge" style="display:none; margin-top:2rem; text-align:center;">
+            <h2 style="color:green;">🏆 Skill Completed!</h2>
+            <p>You've mastered this skill. Great job!</p>
+        </div>
+
+        <a href="skills.html" class="back-button">← Back to Skills</a>
+
+        <h2>Ask our AI Assistant</h2>
+        <div id="chat-container">
+            <div id="chat-history"></div>
+            <div id="chat-input">
+                <input type="text" id="question-input" placeholder="Ask a question about this skill...">
+                <button id="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { skillVideos } from './videos.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCKLNRCGu00QZ4OynhRvNGyHvbLKIMXib0",
+            authDomain: "skillbridge-8eedc.firebaseapp.com",
+            projectId: "skillbridge-8eedc",
+            storageBucket: "skillbridge-8eedc.appspot.com",
+            messagingSenderId: "240475842172",
+            appId: "1:240475842172:web:b14b1810a1fc1bdf304bf9"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const skillId = urlParams.get('skill');
+        let currentUser;
+        let currentProgress = 0; // Holds the latest progress value
+        let players = []; // To hold the YouTube player objects
+
+        // This is the global callback function that the YouTube API will call when it's ready.
+        // We define it once, in the global scope of the window.
+        window.onYouTubeIframeAPIReady = function() {
+            const videoData = skillVideos[skillId];
+            if (!videoData || !videoData.videos) return;
+
+            // Loop through our videos and create a player for each one.
+            videoData.videos.forEach((video, index) => {
+                const videoElementId = `video${index}`;
+                if (document.getElementById(videoElementId)) {
+                    const player = new YT.Player(videoElementId, {
+                        events: {
+                            'onStateChange': onPlayerStateChange
+                        }
+                    });
+                    players.push(player);
+                }
+            });
+        };
+
+        // This function handles events for all video players.
+        async function onPlayerStateChange(event) {
+            // YT.PlayerState.ENDED means the video has finished playing.
+            if (event.data === YT.PlayerState.ENDED) {
+                // We read the *current* progress, add 50, and make sure it doesn't exceed 100.
+                const newProgress = Math.min(currentProgress + 50, 100);
+                currentProgress = newProgress; // Update our state variable
+                
+                updateProgressBar(newProgress);
+                
+                await db.collection("users").doc(currentUser.uid).collection("skills").doc(skillId).set({ progress: newProgress }, { merge: true });
+            }
+        }
+
+        firebase.auth().onAuthStateChanged(async user => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            currentUser = user;
+
+            try {
+                const skillDoc = await db.collection('skills').doc(skillId).get();
+                if (!skillDoc.exists) {
+                    document.getElementById('skill-title').textContent = "Skill not found";
+                    return;
+                }
+
+                const skill = skillDoc.data();
+                document.getElementById('skill-title').textContent = skill.title;
+                document.getElementById('skill-description').textContent = skill.description;
+                document.getElementById('skill-level').textContent = skill.level;
+
+                const userSkillDoc = await db.collection('users')
+                    .doc(user.uid)
+                    .collection('skills')
+                    .doc(skillId)
+                    .get();
+                
+                const progress = userSkillDoc.exists ? userSkillDoc.data().progress || 0 : 0;
+                currentProgress = progress; // Initialize our state variable
+                updateProgressBar(progress);
+                loadVideosForSkill(skillId);
+            } catch (error) {
+                console.error("Error loading skill:", error);
+                document.getElementById('skill-title').textContent = "Error loading skill";
+            }
+        });
+
+        function updateProgressBar(progress) {
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = `${progress}%`;
+            progressFill.textContent = `${progress}%`;
+
+            if (progress === 100) {
+                document.getElementById("completion-badge").style.display = "block";
+                launchConfetti();
+            }
+        }
+
+        function loadVideosForSkill(skillId) {
+            const videoData = skillVideos[skillId];
+            const container = document.getElementById("video-container");
+            container.innerHTML = ''; // Clear any existing content
+
+            if (!videoData || videoData.videos.length === 0) {
+                container.innerHTML = "<p>No videos available for this skill.</p>";
+                return;
+            }
+
+            // This function now only creates the iframe elements.
+            // The onYouTubeIframeAPIReady function will attach the players.
+            videoData.videos.forEach((video, index) => {
+                const div = document.createElement("div");
+                const videoElementId = `video${index}`;
+                div.innerHTML = `
+          <iframe id="${videoElementId}" src="${video.url}?enablejsapi=1" allowfullscreen></iframe>
+          <div class="video-title">${video.title} (${video.category})</div>
+        `;
+                container.appendChild(div);
+            });
+        }
+    </script>
+    <canvas id="confetti-canvas"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function launchConfetti() {
+            const duration = 2 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+    <script src="ollama.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-loading signup-login-bg background-gradient">
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="form-center">
+        <div class="wrapper">
+            <h1> Signup</h1>
+            <p id="error-message"></p>
+            <form id="form">
+                <div class="incorrect">
+                    <label for="Fullname-input">
+                        <svg height="15px" width="15px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve"
+                            fill="#000000">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <style type="text/css">
+                                    .st0 {
+                                        fill: #000000;
+                                    }
+                                </style>
+                                <g>
+                                    <path class="st0"
+                                        d="M458.159,404.216c-18.93-33.65-49.934-71.764-100.409-93.431c-28.868,20.196-63.938,32.087-101.745,32.087 c-37.828,0-72.898-11.89-101.767-32.087c-50.474,21.667-81.479,59.782-100.398,93.431C28.731,448.848,48.417,512,91.842,512 c43.426,0,164.164,0,164.164,0s120.726,0,164.153,0C463.583,512,483.269,448.848,458.159,404.216z">
+                                    </path>
+                                    <path class="st0"
+                                        d="M256.005,300.641c74.144,0,134.231-60.108,134.231-134.242v-32.158C390.236,60.108,330.149,0,256.005,0 c-74.155,0-134.252,60.108-134.252,134.242V166.4C121.753,240.533,181.851,300.641,256.005,300.641z">
+                                    </path>
+                                </g>
+                            </g>
+                        </svg>
+                    </label>
+                    <input type="text" name="Fullname" id="Fullname-input" placeholder="Fullname">
+                </div>
+                <div>
+                    <label for="email-input">`
+                        <span>@</span>
+                    </label>
+                    <input type="email" name="email" id="email-input" placeholder="Email" autocomplete="email">
+                </div>
+                <div>
+                    <label for="password-input">
+                        <svg width="15px" height="15px" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4 6V4C4 1.79086 5.79086 0 8 0C10.2091 0 12 1.79086 12 4V6H14V16H2V6H4ZM6 4C6 2.89543 6.89543 2 8 2C9.10457 2 10 2.89543 10 4V6H6V4ZM7 13V9H9V13H7Z"
+                                    fill="#000000"></path>
+                            </g>
+                        </svg>
+                    </label>
+                    <input type="password" name="password" id="password-input" placeholder="Password">
+                </div>
+                <div>
+                    <label for="repeat-password-input">
+                        <svg width="15px" height="15px" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M4 6V4C4 1.79086 5.79086 0 8 0C10.2091 0 12 1.79086 12 4V6H14V16H2V6H4ZM6 4C6 2.89543 6.89543 2 8 2C9.10457 2 10 2.89543 10 4V6H6V4ZM7 13V9H9V13H7Z"
+                                    fill="#000000"></path>
+                            </g>
+                        </svg>
+                    </label>
+                    <input type="password" name="repeat-password" id="repeat-password-input"
+                        placeholder="Repeat Password">
+                </div>
+                <button type="submit">Signup</button>
+            </form>
+
+            <div class="social-login">
+                <p>or sign in with:</p>
+                <button id="google-signup">Login with Google</button>
+                <button id="github-signup">Login with Github</button>
+            </div>
+            <p>Already have account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+    <script type="module" src="signup.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

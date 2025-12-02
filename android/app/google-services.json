@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "240475842172",
+    "firebase_url": "https://skillbridge-8eedc-default-rtdb.firebaseio.com",
+    "project_id": "skillbridge-8eedc",
+    "storage_bucket": "skillbridge-8eedc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:240475842172:android:c8edded9a9247ccf304bf9",
+        "android_client_info": {
+          "package_name": "com.skillbridge.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "240475842172-pq4a56evb91oooh3mb7fsegors4rhhdh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOtCrQ5AjzIxJqzZ5g75EQuWJykZGUDnc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "240475842172-knc69c1mc0gbfbg5319l8mua0h1t04dv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:240475842172:android:ca4d9b8f36ed115b304bf9",
+        "android_client_info": {
+          "package_name": "skillbridge.vercel.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "240475842172-pq4a56evb91oooh3mb7fsegors4rhhdh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOtCrQ5AjzIxJqzZ5g75EQuWJykZGUDnc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "240475842172-knc69c1mc0gbfbg5319l8mua0h1t04dv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

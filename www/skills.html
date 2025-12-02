@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillBridge | Coding Skills</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <div id="navbar-placeholder"></div>
+
+
+</head>
+
+<body class="skillspage background-gradient">
+    <div id="navbar-placeholder"></div>
+    <h1>Explore Coding Skills</h1>
+    <p>Select a skill to begin learning:</p>
+
+
+    <a href="index.html" class="back-button">← Back to Home</a>
+
+    <div class="skills-grid">
+        <div class="skill-card">
+            <img src="js-icon.png" alt="JavaScript" />
+            <h3>JavaScript</h3>
+            <a href="skill.html?skill=js-basics" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="python-icon.jpeg" alt="Python" />
+            <h3>Python</h3>
+            <a href="skill.html?skill=python-core" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="html-icon.png" alt="HTML" />
+            <h3>HTML</h3>
+            <a href="skill.html?skill=html-foundations" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="css-icon.png" alt="CSS" />
+            <h3>CSS</h3>
+            <a href="skill.html?skill=css-styling" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="react-icon.png" alt="React" />
+            <h3>React</h3>
+            <a href="skill.html?skill=react-intro" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="node-icon.png" alt="Node.js" />
+            <h3>Node.js</h3>
+            <a href="skill.html?skill=nodejs-backend" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="sql-icon.png" alt="SQL" />
+            <h3>SQL</h3>
+            <a href="skill.html?skill=sql-database" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="java-icon.png" alt="Java" />
+            <h3>Java</h3>
+            <a href="skill.html?skill=java-oop" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="csharp-icon.png" alt="C#" />
+            <h3>C#</h3>
+            <a href="skill.html?skill=csharp-basics" class="btn">Start Learning</a>
+        </div>
+        <div class="skill-card">
+            <img src="php-icon.png" alt="PHP" />
+            <h3>PHP</h3>
+            <a href="skill.html?skill=php-webdev" class="btn">Start Learning</a>
+        </div>
+    </div>
+
+    <script>
+        // This script checks for saved progress in the browser's localStorage
+        // and updates the skill cards to show which skills are in progress or completed.
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- HOW TO TEST THIS ---
+            // On your actual skill.html page, you would save progress like this:
+            // localStorage.setItem('skill-progress-js-basics', 'completed');
+            //
+            // To test it now, you can open your browser's developer tools (F12),
+            // go to the "Console" tab, and paste one of these lines, then press Enter:
+            // localStorage.setItem('skill-progress-js-basics', 'completed');
+            // localStorage.setItem('skill-progress-python-core', 'in-progress');
+            // Now, refresh this page to see the card update.
+
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            skillCards.forEach(card => {
+                const link = card.querySelector('a.btn');
+                if (!link) return;
+
+                // Extract the skill ID from the href (e.g., "js-basics")
+                const skillId = new URL(link.href).searchParams.get('skill');
+
+                if (skillId) {
+                    // Check localStorage for this skill's progress
+                    const progress = localStorage.getItem(`skill-progress-${skillId}`);
+
+                    if (progress === 'completed') {
+                        card.style.borderColor = '#4CAF50'; // Green border
+                        link.textContent = '✔ Completed';
+                        link.style.backgroundColor = '#4CAF50';
+                        link.style.pointerEvents = 'none'; // Disable the link
+                    } else if (progress === 'in-progress') {
+                        card.style.borderColor = '#FFC107'; // Amber border
+                        link.textContent = 'In Progress...';
+                        link.style.backgroundColor = '#FFC107';
+                    }
+                }
+            });
+        });
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

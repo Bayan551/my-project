@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Recruiter Dashboard | SkillBridge</title>
+  <link rel="icon" href="skillbridge-logo.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script type="module" src="recruiter-dashboard.js"></script>
+</head>
+<style>
+ 
+
+  .recruiter-dashboard-wrapper {
+    font-family: "Inter", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #1a1a1a;
+    /* Default text color */
+  }
+
+  /* === Header === */
+  .recruiter-dashboard-wrapper .recruiter-dash-header {
+    background: linear-gradient(135deg, #0052cc, #007fff);
+    color: white;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-subtext {
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+
+  /* === Button === */
+  .recruiter-dashboard-wrapper .recruiter-dash-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 10px 20px;
+    background-color: #00c6a2;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-btn:hover {
+    background-color: #009e83;
+  }
+
+  /* === Main === */
+  .recruiter-dashboard-wrapper .recruiter-dash-main {
+    padding: 2rem 1.5rem;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-section {
+    margin-bottom: 3rem;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  /* === Cards === */
+  .recruiter-dashboard-wrapper .recruiter-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-grid>div,
+  .recruiter-dashboard-wrapper .recruiter-dash-list>div {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    color: #000;
+    /* enforce black text */
+    transition: transform 0.2s ease;
+  }
+
+  .recruiter-dashboard-wrapper .recruiter-dash-grid>div:hover,
+  .recruiter-dashboard-wrapper .recruiter-dash-list>div:hover {
+    transform: translateY(-2px);
+  }
+
+  /* === Responsive === */
+  @media (max-width: 600px) {
+    .recruiter-dashboard-wrapper .recruiter-dash-header h1 {
+      font-size: 1.6rem;
+    }
+
+    .recruiter-dashboard-wrapper .recruiter-dash-btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  navbar {
+        background: blue;
+        padding: 10px;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+    }
+
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<body>
+
+   <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="home.html">Sign Out</a>
+    </nav>
+
+
+  <div class="recruiter-dashboard-wrapper">
+    <header class="recruiter-dash-header">
+      <h1>Recruiter Dashboard</h1>
+      <p class="recruiter-dash-subtext">Manage your job listings and review applicants efficiently.</p>
+      <a href="post-job.html" class="recruiter-dash-btn">➕ Post New Job</a>
+    </header>
+    <main class="recruiter-dash-main">
+      <section class="recruiter-dash-section">
+        <h2>📋 My Posted Jobs</h2>
+        <div id="jobsList" class="recruiter-dash-grid">Loading jobs...</div>
+      </section>
+
+      <section class="recruiter-dash-section">
+        <h2>👥 Applicants</h2>
+        <div id="applicantsList" class="recruiter-dash-list">Select a job to view applicants.</div>
+      </section>
+    </main>
+  </div>
+<script type="module" src="main.js"></script>
+
+</body>
+
+</html>

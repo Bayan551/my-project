@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instructor Dashboard | SkillBridge</title>
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <link rel="stylesheet" href="dashboard.css" />
+  
+</head>
+<style>
+    navbar {
+        background: blue;
+        padding: 10px;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+    }
+
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="home.html">Sign Out</a>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Profile Overview -->
+        <section class="welcome instructor-summary">
+            <div class="summary-header">
+                <div>
+                    <h2>Welcome, <span id="displayName">Instructor</span> 👋</h2>
+                    <p>Manage your courses, track performance, and engage with students.</p>
+                </div>
+                <button id="createCourseBtn" class="primary-btn">＋ Create Course</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalCourses">0</h3>
+                    <p>Courses Published</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Enrolled Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgRating">4.8 ⭐</h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="section">
+            <h3>📚 Your Courses</h3>
+            <div id="coursesList" class="card-grid">
+                <p class="placeholder">Loading your courses...</p>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="section analytics">
+            <h3>📈 Insights</h3>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h4>Course Engagement</h4>
+                    <p>Monitor how active your students are across your lessons.</p>
+                    <div class="progress-bar">
+                        <div class="fill" style="width:80%;"></div>
+                    </div>
+                    <span>80% engagement rate</span>
+                </div>
+
+                <div class="analytics-card">
+                    <h4>Completion Rate</h4>
+                    <p>Percentage of students who completed your courses.</p>
+                    <div class="progress-bar">
+                        <div class="fill" style="width:65%;"></div>
+                    </div>
+                    <span>65% average completion</span>
+                </div>
+
+                <div class="analytics-card">
+                    <h4>Top Course</h4>
+                    <p><b>JavaScript Mastery</b> — 230 students enrolled 🎓</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 SkillBridge — Empowering Instructors Worldwide 🌍</p>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from './firebase.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+        import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+        const nameEl = document.getElementById("displayName");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const coursesList = document.getElementById("coursesList");
+        const totalCoursesEl = document.getElementById("totalCourses");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) return (window.location.href = 'login.html');
+            nameEl.textContent = user.displayName || "Instructor";
+
+            const coursesRef = collection(db, "skills");
+            const q = query(coursesRef, where("instructorId", "==", user.uid));
+            const snap = await getDocs(q);
+
+            let totalCourses = 0;
+            if (snap.empty) {
+                coursesList.innerHTML = "<p class='placeholder'>No courses yet. Click 'Create Course' to start teaching!</p>";
+            } else {
+                coursesList.innerHTML = "";
+                snap.forEach(docSnap => {
+                    totalCourses++;
+                    const data = docSnap.data();
+                    const div = document.createElement("div");
+                    div.className = "course-card";
+                    div.innerHTML = `
+            <h4>${data.title}</h4>
+            <p>${data.description}</p>
+            <div class="badge">${data.category}</div>
+            <div class="course-actions">
+              <button class="btn-view">View</button>
+              <button class="btn-edit">Edit</button>
+              <button class="btn-delete">Delete</button>
+            </div>
+          `;
+                    coursesList.appendChild(div);
+                });
+            }
+            totalCoursesEl.textContent = totalCourses;
+        });
+
+        document.getElementById("createCourseBtn").addEventListener("click", () => {
+            window.location.href = "create-course.html";
+        });
+
+
+    </script>
+   <script type="module" src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Apply Job</title>
+</head>
+<body>
+  <button id="applyBtn">Apply for Job</button>
+
+  <script type="module">
+    import { applyJob } from './apply-job.js';
+    import { auth } from './firebase-config.js';
+    import { signInAnonymously } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    // Temporary login for testing (you can replace with real auth)
+    await signInAnonymously(auth);
+
+    document.getElementById("applyBtn").addEventListener("click", async () => {
+      try {
+        const jobId = "JOB12345"; // example job id
+        const appId = await applyJob({ jobId });
+        alert("✅ Application submitted with ID: " + appId);
+      } catch (err) {
+        console.error(err);
+        alert("❌ " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post a Job | SkillBridge</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="recruiter.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">SkillBridge</div>
+    <div class="nav-links">
+      <button id="backBtn" class="btn-secondary">← Back</button>
+      <button id="logoutBtn" class="btn-secondary">Logout</button>
+    </div>
+  </nav>
+
+  <section class="form-container">
+    <h1>📝 Post a New Job</h1>
+    <p class="subtitle">Fill in the details below to create a new job listing on SkillBridge.</p>
+
+    <form id="postJobForm" class="styled-form">
+      <div class="form-group">
+        <label for="title">Job Title</label>
+        <input id="title" type="text" placeholder="e.g. Frontend Developer" required>
+      </div>
+
+      <div class="form-group">
+        <label for="company">Company Name</label>
+        <input id="company" type="text" placeholder="e.g. TechNova Inc." required>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input id="location" type="text" placeholder="e.g. Remote / Lagos" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Job Description</label>
+        <textarea id="description" placeholder="Describe responsibilities, requirements, and expectations..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">Post Job</button>
+    </form>
+
+    <p id="statusMsg" class="status-message"></p>
+  </section>
+</body>
+</html>

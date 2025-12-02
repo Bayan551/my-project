@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard | SkillBridge</title>
+  <link rel="icon" href="skillbridge-logo.png" type="image/png">
+  <link rel="stylesheet" href="dashboard.css" />
+ 
+
+</head>
+<style>
+  navbar {
+    background: blue;
+    padding: 10px;
+  }
+
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+  }
+
+  .navbar a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<body>
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="home.html">Sign Out</a>
+  </nav>
+
+
+  <main class="admin-dashboard">
+    <header class="admin-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Full platform management — users, courses (skills), jobs, applications, achievements,
+          categories.</p>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn-primary">↻ Refresh</button>
+        <button id="exportCsvBtn" class="btn-outline">Export CSV</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="admin-tabs" role="tablist">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="users">Users</button>
+      <button class="tab" data-tab="courses">Courses</button>
+      <button class="tab" data-tab="jobs">Jobs</button>
+      <button class="tab" data-tab="applications">Applications</button>
+      <button class="tab" data-tab="achievements">Achievements</button>
+      <button class="tab" data-tab="categories">Categories</button>
+    </nav>
+
+    <!-- PANELS -->
+    <section id="panel-overview" class="admin-panel active">
+      <h2>Platform Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Users</h3>
+          <p id="totalUsers">—</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total Courses</h3>
+          <p id="totalCourses">—</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total Jobs</h3>
+          <p id="totalJobs">—</p>
+        </div>
+        <div class="stat-card">
+          <h3>Pending Applications</h3>
+          <p id="totalApplications">—</p>
+        </div>
+      </div>
+      <h3 class="mt">Recent Registrations</h3>
+      <ul id="recentUsers" class="user-list"></ul>
+    </section>
+
+    <section id="panel-users" class="admin-panel">
+      <div class="panel-header">
+        <h2>Users</h2>
+        <div>
+          <button id="createUserBtn" class="btn-primary">+ Create User</button>
+          <input id="userSearch" placeholder="Search users by name or email" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="usersTable" class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-courses" class="admin-panel">
+      <div class="panel-header">
+        <h2>Courses (Skills)</h2>
+        <div>
+          <button id="createCourseBtn" class="btn-primary">+ Create Course</button>
+          <input id="courseSearch" placeholder="Search courses" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="coursesTable" class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Instructor</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-jobs" class="admin-panel">
+      <div class="panel-header">
+        <h2>Jobs</h2>
+        <div>
+          <button id="createJobBtn" class="btn-primary">+ Post Job</button>
+          <input id="jobSearch" placeholder="Search jobs" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="jobsTable" class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-applications" class="admin-panel">
+      <div class="panel-header">
+        <h2>Applications</h2>
+        <div>
+          <select id="applicationFilter">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div id="applicationsList" class="card-list"></div>
+    </section>
+
+    <section id="panel-achievements" class="admin-panel">
+      <div class="panel-header">
+        <h2>Achievements</h2>
+        <div><button id="createAchievementBtn" class="btn-primary">+ New Achievement</button></div>
+      </div>
+      <div id="achievementsList" class="card-grid"></div>
+    </section>
+
+    <section id="panel-categories" class="admin-panel">
+      <div class="panel-header">
+        <h2>Categories</h2>
+        <div><button id="createCategoryBtn" class="btn-primary">+ Add Category</button></div>
+      </div>
+      <div id="categoriesList" class="card-list"></div>
+    </section>
+
+  </main>
+
+
+  <!-- ===== MODALS (single modal reused for create/edit) ===== -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-panel">
+      <button id="modalClose" class="modal-close">×</button>
+      <h3 id="modalTitle">Modal</h3>
+      <form id="modalForm">
+        <div id="modalFields"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary" id="modalSave">Save</button>
+          <button type="button" class="btn-outline" id="modalCancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- small confirm modal -->
+  <div class="modal hidden" id="confirmModal">
+    <div class="modal-panel">
+      <h3 id="confirmTitle">Confirm</h3>
+      <p id="confirmMessage">Are you sure?</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="confirmNo" class="btn-outline">Cancel</button>
+        <button id="confirmYes" class="btn-primary">Yes, do it</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 SkillBridge — Admin Portal</p>
+  </footer>
+
+  <script type="module" src="admin-dashboard.js"></script>
+  <script type="module" src="main.js"></script>
+
+</body>
+
+</html>

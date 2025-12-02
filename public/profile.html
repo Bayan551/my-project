@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="skillbridge-logo.png" type="image/png">
+    <style>
+        /* Prevents content flash until authentication is checked */
+        .auth-loading {
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+<body class="auth-loading">
+    <div id="navbar-placeholder"></div>
+    <main class="dashboard">
+        <h2>👋 Welcome, <span id="profileUsername">User</span></h2> <img id="profileAvatar" src="user.png" alt="Avatar"
+            width="100" hidden />
+        <p>Email: <span id="profileEmail"></span></p>
+        <p>Skills: <span id="profileSkills"></span></p>
+        <p>Bio: <span id="profileBio"></span></p>
+        <p>Location: <span id="profileLocation"></span></p>
+        <p>Website: <a id="profileWebsite" href="#" target="_blank">—</a></p>
+        <hr />
+        <h3>⚙️ Edit Profile</h3>
+        <form id="profileForm"> <label for="usernameInput">Username:</label> <input type="text" id="usernameInput"
+                placeholder="Enter username" /> <label for="skillsInput">Skills (comma-separated):</label> <input
+                type="text" id="skillsInput" placeholder="e.g. JavaScript, Firebase" /> <label for="bioInput">Bio/About
+                Me:</label> <textarea id="bioInput" rows="3" placeholder="Tell us about yourself..."></textarea> <label
+                for="locationInput">Location:</label> <input type="text" id="locationInput"
+                placeholder="City, Country" /> <label for="websiteInput">Website or Social Link:</label> <input
+                type="url" id="websiteInput" placeholder="https://yourprofile.com" /> <label for="avatarInput">Upload
+                New Avatar:</label> <input type="file" id="avatarInput" accept="image/*" /> <button type="submit">Save
+                Changes</button> </form>
+        <p id="saveStatus" style="color: green;"></p>
+    </main>
+    <script type="module" src="profile.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
+    <script type="module" src="cloudinary-profile.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module" src="profile.js"></script>
+</body>
+
+</html>

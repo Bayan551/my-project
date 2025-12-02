@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Data Science | SkillBridge</title>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-loading">
+  <div id="navbar-placeholder"></div>
+ 
+
+  <div class="container">
+    <h1 id="skillTitle">Loading...</h1>
+    <p class="subtitle" id="skillSubtitle"></p>
+
+    <div class="filters">
+      <button onclick="filterVideos('all')">All</button>
+      <button onclick="filterVideos('beginner')">Beginner</button>
+      <button onclick="filterVideos('project')">Project-Based</button>
+      <button onclick="filterVideos('advanced')">Advanced</button>
+    </div>
+
+    <div class="carousel" id="videoContainer"></div>
+  </div>
+
+  <script>
+    const skillData = {
+      datascience: {
+        title: "Learn Data Science",
+        subtitle: "Analyze data, build models, and uncover insights with Python and ML.",
+        videos: [
+          { category: "beginner", url: "https://www.youtube.com/embed/X3paOmcrTjQ", title: "Intro to Data Science" },
+          { category: "project", url: "https://www.youtube.com/embed/ua-CiDNNj30", title: "Build a ML Model" },
+          { category: "advanced", url: "https://www.youtube.com/embed/0Lt9w-BxKFQ", title: "Deep Learning Concepts" }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const skill = params.get("skill");
+
+    const skillInfo = skillData[skill];
+    if (skillInfo) {
+      document.getElementById("skillTitle").textContent = skillInfo.title;
+      document.getElementById("skillSubtitle").textContent = skillInfo.subtitle;
+
+      const container = document.getElementById("videoContainer");
+      skillInfo.videos.forEach(video => {
+        const div = document.createElement("div");
+        div.className = `video ${video.category}`;
+        div.innerHTML = `<iframe src="${video.url}" title="${video.title}" allowfullscreen></iframe>`;
+        container.appendChild(div);
+      });
+
+      filterVideos('all');
+    }
+
+    function filterVideos(category) {
+      const videos = document.querySelectorAll('.video');
+      videos.forEach(video => {
+        video.style.display = (category === 'all' || video.classList.contains(category)) ? 'block' : 'none';
+      });
+    }
+  </script>
+
+  <script type="module" src="main.js"></script>
+</body>
+</body>
+
+</html>
